@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Willingness to Pay — Installationsguide</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void:       #050508;
+      --bg-primary:    #0A0A0F;
+      --bg-secondary:  #12121A;
+      --bg-tertiary:   #1A1A2E;
+      --bg-glass:      rgba(18, 18, 26, 0.7);
+      --accent-purple:       #6C5CE7;
+      --accent-purple-light: #A855F7;
+      --accent-cyan:         #22D3EE;
+      --accent-gradient:     linear-gradient(135deg, #6C5CE7 0%, #A855F7 50%, #22D3EE 100%);
+      --text-primary:   #F8F8FF;
+      --text-secondary: #A0A0B8;
+      --text-muted:     #6B6B80;
+      --border-subtle:  rgba(108, 92, 231, 0.12);
+      --border-hover:   rgba(108, 92, 231, 0.3);
+      --glow-purple:    0 0 40px rgba(108, 92, 231, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(108,92,231,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      backdrop-filter: blur(20px);
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-brand img {
+      height: 28px;
+      width: 28px;
+      object-fit: contain;
+    }
+    .nav-brand-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-hover);
+      color: var(--accent-cyan);
+      letter-spacing: 0.05em;
+    }
+
+    /* LAYOUT */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 48px 96px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 88px;
+      padding-top: 64px;
+    }
+    .sidebar-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .sidebar nav {
+      position: static;
+      height: auto;
+      backdrop-filter: none;
+      background: none;
+      border: none;
+      padding: 0;
+      display: block;
+    }
+    .sidebar-links { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-links a {
+      display: block;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .sidebar-links a:hover { color: var(--text-primary); background: var(--bg-secondary); border-left-color: var(--accent-purple); }
+    .sidebar-links a.active { color: var(--accent-purple-light); border-left-color: var(--accent-purple); }
+
+    /* CONTENT */
+    .content { padding-top: 64px; }
+
+    /* HERO */
+    .hero { margin-bottom: 64px; }
+    .hero-logo {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 24px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 24px rgba(108, 92, 231, 0.4));
+    }
+    .overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 16px;
+    }
+    .overline::before { content: ''; display: block; width: 20px; height: 1px; background: var(--accent-cyan); }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .section.visible { opacity: 1; transform: translateY(0); }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+      padding-top: 8px;
+    }
+    h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      margin-top: 28px;
+    }
+    p { color: var(--text-secondary); margin-bottom: 16px; }
+
+    /* STEP INDICATOR */
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* CODE BLOCKS */
+    .code-block {
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .code-lang { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    .copy-btn {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover { color: var(--text-primary); border-color: var(--border-hover); }
+    .copy-btn.copied { color: #10B981; border-color: rgba(16, 185, 129, 0.3); }
+    .copy-btn.primary {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      background: rgba(108, 92, 231, 0.15);
+      font-size: 13px;
+      padding: 6px 14px;
+    }
+
+    /* DOWNLOAD CTA */
+    .download-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent-gradient);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 16px 28px;
+      border-radius: 14px;
+      box-shadow: var(--glow-purple);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      margin: 8px 0 20px;
+    }
+    .download-cta:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(108, 92, 231, 0.5); }
+    .download-cta::after { content: '↓'; font-size: 20px; line-height: 1; }
+    .download-meta { font-size: 13px; color: var(--text-muted); margin-top: -8px; margin-bottom: 24px; }
+
+    /* COLLAPSIBLE */
+    details.advanced {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0;
+      margin: 24px 0;
+      overflow: hidden;
+    }
+    details.advanced > summary {
+      cursor: pointer;
+      padding: 16px 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.advanced > summary::-webkit-details-marker { display: none; }
+    details.advanced > summary::after { content: '▾'; font-size: 14px; color: var(--text-muted); transition: transform 0.2s; }
+    details.advanced[open] > summary::after { transform: rotate(180deg); }
+    details.advanced > summary:hover { color: var(--text-primary); }
+    details.advanced .advanced-body { padding: 0 20px 20px; }
+    pre {
+      padding: 20px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 2px 6px;
+      color: var(--accent-cyan);
+    }
+    .str { color: #22D3EE; }
+    .key { color: #F8F8FF; }
+    .num { color: #F59E0B; }
+    .cm  { color: #4B4B5C; font-style: italic; }
+
+    /* INFO / WARNING BOXES */
+    .info-box {
+      display: flex;
+      gap: 14px;
+      background: rgba(108, 92, 231, 0.08);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    .warn-box {
+      display: flex;
+      gap: 14px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px 0;
+    }
+    .info-box .icon, .warn-box .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .info-box p, .warn-box p { margin: 0; font-size: 14px; color: var(--text-secondary); }
+    .info-box strong, .warn-box strong { color: var(--text-primary); }
+
+    /* REQUIREMENTS GRID */
+    .req-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .req-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .req-card:hover { border-color: var(--border-hover); box-shadow: var(--glow-purple); }
+    .req-icon { font-size: 28px; margin-bottom: 10px; }
+    .req-card h3 { margin-top: 0; margin-bottom: 6px; font-size: 15px; }
+    .req-card p { margin: 0; font-size: 13px; }
+
+    /* EXAMPLE QUERIES */
+    .query-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .query-list li {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+    .query-list li:hover { border-color: var(--border-hover); }
+    .query-list li::before { content: '→'; color: var(--accent-purple-light); font-weight: 600; flex-shrink: 0; }
+
+    /* TROUBLESHOOTING */
+    .trouble-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+    }
+    .trouble-item h3 { margin-top: 0; margin-bottom: 8px; font-size: 15px; color: var(--accent-cyan); }
+    .trouble-item p { margin: 0; font-size: 14px; }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 48px;
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    footer p { color: var(--text-muted); font-size: 14px; margin: 0; }
+    .footer-badge { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .page-wrapper { grid-template-columns: 1fr; padding: 0 24px 64px; }
+      .sidebar { display: none; }
+      h1 { font-size: 32px; }
+      .req-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 24px; }
+      footer { padding: 24px; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, .section { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <img src="./assets/logo.png" alt="Willingness to Pay" onerror="this.style.display='none'" />
+        <span class="nav-brand-text">Willingness to Pay</span>
+      </a>
+      <span class="nav-badge">Installationsguide</span>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <aside class="sidebar">
+      <p class="sidebar-label">Indhold</p>
+      <nav aria-label="Sektioner">
+        <ul class="sidebar-links">
+          <li><a href="#krav">Hvad du skal bruge</a></li>
+          <li><a href="#trin1">Trin 1 — Hent fil</a></li>
+          <li><a href="#trin2">Trin 2 — Dobbeltklik</a></li>
+          <li><a href="#trin3">Trin 3 — Indsæt nøgle</a></li>
+          <li><a href="#brug">Sådan bruger du den</a></li>
+          <li><a href="#fejl">Fejlfinding</a></li>
+          <li><a href="#advanced">Avanceret</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+
+      <!-- HERO -->
+      <div class="hero" id="top">
+        <img src="./assets/logo.png" alt="" class="hero-logo" onerror="this.style.display='none'" />
+        <div class="overline">Installation på under 1 minut</div>
+        <h1>Installationsguide</h1>
+        <p class="hero-sub">
+          Forbind Claude Desktop til Willingness to Pay-videnbasen og stil spørgsmål direkte i chat — med svar baseret på bøger og videoer om pricing-strategi. Ingen kode, ingen terminal, ingen JSON.
+        </p>
+        <a href="./willingness-to-pay.mcpb" class="download-cta" download>
+          Hent Willingness to Pay til Claude
+        </a>
+        <p class="download-meta">.mcpb-fil · 3.2 MB · Mac &amp; Windows · Officiel Anthropic Desktop Extension</p>
+      </div>
+
+      <!-- KRAV -->
+      <section class="section" id="krav">
+        <h2>Hvad du skal bruge</h2>
+        <div class="req-grid">
+          <div class="req-card">
+            <div class="req-icon">🖥️</div>
+            <h3>Claude Desktop</h3>
+            <p>Mac eller Windows. Download på <strong>claude.ai/download</strong></p>
+          </div>
+          <div class="req-card">
+            <div class="req-icon">📦</div>
+            <h3>.mcpb-filen</h3>
+            <p>Hentet via knappen ovenfor. Den indeholder alt — også Node.js.</p>
+          </div>
+          <div class="req-card">
+            <div class="req-icon">🔑</div>
+            <h3>API-nøgle</h3>
+            <p>Modtaget på email fra Willingness to Pay. Opbevar den sikkert — den er personlig.</p>
+          </div>
+        </div>
+        <div class="info-box">
+          <span class="icon">💡</span>
+          <p><strong>Du behøver ikke kunne kode.</strong> Dobbeltklik filen, indsæt din API-nøgle i dialogen, klik Install. Færdig.</p>
+        </div>
+      </section>
+
+      <!-- TRIN 1 -->
+      <section class="section" id="trin1">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <div class="step-title">Hent installationsfilen</div>
+        </div>
+        <p>Klik på den store knap øverst på siden — eller <a href="./willingness-to-pay.mcpb" download style="color: var(--accent-cyan);">hent direkte her</a>. Filen hedder <code>willingness-to-pay.mcpb</code> og lander typisk i din <strong>Downloads</strong>-mappe.</p>
+        <div class="info-box">
+          <span class="icon">🔒</span>
+          <p>Filtypen <code>.mcpb</code> er Anthropics officielle pakkeformat for Claude Desktop. Den indeholder kun den nødvendige kode + jeres logo — ingen tracking, ingen analytics.</p>
+        </div>
+      </section>
+
+      <!-- TRIN 2 -->
+      <section class="section" id="trin2">
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <div class="step-title">Dobbeltklik filen</div>
+        </div>
+        <p>Find <code>willingness-to-pay.mcpb</code> i din Downloads-mappe og <strong>dobbeltklik</strong>. Claude Desktop åbner automatisk og viser en installationsdialog med Willingness to Pay-logoet.</p>
+        <div class="warn-box">
+          <span class="icon">🪟</span>
+          <p><strong>Sker der ingenting?</strong> Højreklik filen → <strong>Åbn med</strong> → vælg <strong>Claude</strong>. Mac kan også klage over "ukendt udvikler" første gang — gå til Systemindstillinger → Sikkerhed &amp; anonymitet → klik "Åbn alligevel".</p>
+        </div>
+      </section>
+
+      <!-- TRIN 3 -->
+      <section class="section" id="trin3">
+        <div class="step-header">
+          <div class="step-number">3</div>
+          <div class="step-title">Indsæt din API-nøgle og klik Install</div>
+        </div>
+        <p>I dialogen ser du:</p>
+        <ul style="color: var(--text-secondary); margin-left: 20px; margin-bottom: 16px;">
+          <li style="margin-bottom: 6px;">Willingness to Pay-logoet og en kort beskrivelse</li>
+          <li style="margin-bottom: 6px;">Et felt mærket <strong>API-nøgle</strong> — indsæt nøglen du har modtaget på email</li>
+          <li>En <strong>Install</strong>-knap</li>
+        </ul>
+        <p>Klik <strong>Install</strong>. Færdig — værktøjet aktiveres med det samme. Du behøver <em>ikke</em> genstarte Claude Desktop.</p>
+        <div class="info-box">
+          <span class="icon">✅</span>
+          <p><strong>Bekræft at det virker:</strong> Klik på værktøjsikonet i chatfeltet — du skal se <code>search_knowledge_base</code> med Willingness to Pay-logoet ved siden af. Er det der, er du klar til at stille spørgsmål.</p>
+        </div>
+        <div class="info-box" style="background: rgba(34, 211, 238, 0.06); border-color: rgba(34, 211, 238, 0.2);">
+          <span class="icon">🔐</span>
+          <p>Din API-nøgle gemmes sikkert i operativsystemets <strong>Keychain</strong> (Mac) eller <strong>Credential Manager</strong> (Windows) — ikke i en plain-text-fil.</p>
+        </div>
+      </section>
+
+      <!-- BRUG -->
+      <section class="section" id="brug">
+        <h2>Sådan bruger du den</h2>
+        <p>Stil spørgsmål på naturligt dansk eller engelsk direkte i Claude. Videnbasen søges automatisk, og svaret ledsages af kildehenvisning — titel og side for bøger, tidsstempel og link for videoer.</p>
+        <ul class="query-list">
+          <li>Hvad siger kilderne om price anchoring?</li>
+          <li>Hvordan undgår jeg churn ifølge knowledge basen?</li>
+          <li>Find videoer om SaaS pricing-modeller</li>
+          <li>Hvad er de vigtigste pointer om willingness to pay fra bøgerne?</li>
+          <li>Hvilke psykologiske faktorer påvirker betalingsvillighed?</li>
+        </ul>
+      </section>
+
+      <!-- FEJLFINDING -->
+      <section class="section" id="fejl">
+        <h2>Fejlfinding</h2>
+
+        <div class="trouble-item">
+          <h3>Dobbeltklik åbner ikke Claude Desktop</h3>
+          <p>Højreklik filen → <strong>Åbn med</strong> → vælg <strong>Claude</strong>. På Mac kan du også højreklikke → <strong>Åbn</strong> første gang for at omgå Gatekeeper-advarslen.</p>
+        </div>
+
+        <div class="trouble-item">
+          <h3>"Ukendt udvikler" / "kan ikke åbnes" på Mac</h3>
+          <p>Gå til <strong>Systemindstillinger → Sikkerhed &amp; anonymitet → Generelt</strong>. Klik <strong>"Åbn alligevel"</strong> ved siden af beskeden om Willingness to Pay. Det er en engangs-handling.</p>
+        </div>
+
+        <div class="trouble-item">
+          <h3>Værktøjet vises ikke efter installation</h3>
+          <p>Gå til Claude Desktop → Settings → <strong>Extensions</strong>. Tjek om Willingness to Pay står der. Hvis ikke, åbn .mcpb-filen igen. Hvis den står der men er rød, klik på den for at se fejlbeskeden.</p>
+        </div>
+
+        <div class="trouble-item">
+          <h3>"API-nøglen blev afvist" eller "Unauthorized"</h3>
+          <p>Gå til Settings → Extensions → Willingness to Pay → klik <strong>Configure</strong> og indsæt nøglen igen. Tjek for ekstra mellemrum eller anførselstegn. Skriv til <strong>mail@larsnielsen.dk</strong> hvis du mangler en ny nøgle.</p>
+        </div>
+
+        <div class="trouble-item">
+          <h3>Ingen resultater på min søgning</h3>
+          <p>Prøv at omformulere spørgsmålet eller gør det mere specifikt. Videnbasen indeholder primært engelsk materiale — søgninger på engelsk giver typisk bedre resultater.</p>
+        </div>
+
+        <div class="info-box" style="margin-top: 24px;">
+          <span class="icon">📬</span>
+          <p>Virker det stadig ikke? Skriv til <strong>mail@larsnielsen.dk</strong> med en beskrivelse af fejlen og et screenshot af Settings → Extensions i Claude Desktop.</p>
+        </div>
+      </section>
+
+      <!-- AVANCERET / FALLBACK -->
+      <section class="section" id="advanced">
+        <h2>Avanceret installation (uden .mcpb)</h2>
+        <p>Den nemmeste vej er .mcpb-filen øverst. Hvis du af en eller anden grund foretrækker at installere via JSON-konfiguration — f.eks. fordi du allerede har en script-baseret opsætning, eller bruger Claude Code i stedet for Claude Desktop — er her opskriften:</p>
+
+        <details class="advanced">
+          <summary>Vis JSON-konfiguration via NPM</summary>
+          <div class="advanced-body">
+            <p>Kræver Node.js 18+ installeret (<a href="https://nodejs.org" style="color: var(--accent-cyan);">nodejs.org</a>). Åbn Claude Desktop → Settings → Developer → <strong>Edit Config</strong> og indsæt:</p>
+            <div class="code-block">
+              <div class="code-header">
+                <span class="code-lang">claude_desktop_config.json</span>
+                <button class="copy-btn primary" onclick="copyCode(this)">📋 Kopiér</button>
+              </div>
+              <pre>{
+  <span class="key">"mcpServers"</span>: {
+    <span class="key">"Willingness to Pay"</span>: {
+      <span class="key">"command"</span>: <span class="str">"npx"</span>,
+      <span class="key">"args"</span>: [<span class="str">"-y"</span>, <span class="str">"@flownordics/willingness-to-pay-mcp"</span>],
+      <span class="key">"env"</span>: {
+        <span class="key">"CHATBOT_API_KEY"</span>: <span class="str">"DIN-API-NØGLE-HER"</span>
+      }
+    }
+  }
+}</pre>
+            </div>
+            <p>Erstat <code>DIN-API-NØGLE-HER</code> med din nøgle, gem filen, og genstart Claude Desktop.</p>
+          </div>
+        </details>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p>Willingness to Pay — MCP Installationsguide</p>
+      <span class="footer-badge">Claude Desktop · MCPB · @flownordics</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+    // Active sidebar link
+    const sections = document.querySelectorAll('section[id]');
+    const sidebarLinks = document.querySelectorAll('.sidebar-links a');
+    const linkObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            sidebarLinks.forEach(l => l.classList.remove('active'));
+            const link = document.querySelector(`.sidebar-links a[href="#${e.target.id}"]`);
+            if (link) link.classList.add('active');
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -70% 0px' }
+    );
+    sections.forEach(s => linkObserver.observe(s));
+
+    // Copy to clipboard
+    function copyCode(btn) {
+      const pre = btn.closest('.code-block').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '✓ Kopieret!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
